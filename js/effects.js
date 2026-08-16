@@ -43,4 +43,81 @@
       surface.style.setProperty('--tilt-y', '0deg');
     });
   });
+
+  /* Mobile navigation toggle */
+  const hamburger = document.querySelector('.hamburger');
+  const navigation = document.getElementById('navigation');
+
+  if (hamburger && navigation) {
+    const toggleNav = () => {
+      const isActive = navigation.classList.toggle('active');
+      hamburger.classList.toggle('active', isActive);
+      hamburger.setAttribute('aria-expanded', String(isActive));
+      hamburger.setAttribute('aria-label', isActive ? 'Close navigation menu' : 'Open navigation menu');
+      
+      // Prevent body scroll when menu is open
+      if (isActive) {
+        document.body.style.overflow = 'hidden';
+        // Focus first menu link for accessibility
+        const firstLink = navigation.querySelector('a');
+        if (firstLink) {
+          setTimeout(() => firstLink.focus(), 150);
+        }
+      } else {
+        document.body.style.overflow = '';
+        // Return focus to hamburger button
+        hamburger.focus();
+      }
+    };
+
+    const closeNav = () => {
+      navigation.classList.remove('active');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open navigation menu');
+      document.body.style.overflow = '';
+      hamburger.focus();
+    };
+
+    hamburger.addEventListener('click', toggleNav);
+
+    // Close menu when a navigation link is clicked
+    navigation.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        closeNav();
+      }
+    });
+
+    // Close menu when clicking the backdrop overlay
+    navigation.addEventListener('click', (e) => {
+      if (e.target === navigation || e.target.classList.contains('nav-backdrop')) {
+        closeNav();
+      }
+    });
+
+    // Close menu when clicking outside (backdrop)
+    document.addEventListener('click', (e) => {
+      if (
+        navigation.classList.contains('active') &&
+        !navigation.contains(e.target) &&
+        !hamburger.contains(e.target)
+      ) {
+        closeNav();
+      }
+    });
+
+    // Close menu on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navigation.classList.contains('active')) {
+        closeNav();
+      }
+    });
+
+    // Handle window resize to close menu on larger screens
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && navigation.classList.contains('active')) {
+        closeNav();
+      }
+    });
+  }
 })();
