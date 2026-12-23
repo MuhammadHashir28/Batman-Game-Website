@@ -7,6 +7,7 @@
   <meta name="keywords" content="Batman Arkham Knight community, Batman Arkham Knight social media, Batman fans, Arkham Knight news, fan community">
   <meta name="author" content="HashirLimited">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#04070d">
   <link rel="canonical" href="https://example.com/contact.html">
   
   <!-- Open Graph / Facebook -->
@@ -26,13 +27,14 @@
   <title>Community | Batman Arkham Knight</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/sample.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/image3.jpg">
+  <link rel="stylesheet" href="css/sample.css?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
   <link rel="manifest" href="img/site.webmanifest">
-  <script src="js/effects.js" defer></script>
+  <script src="js/effects.js?v=2" defer></script>
   
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -50,6 +52,7 @@
   </script>
 </head>
 <body class="community-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div id="container">
 <header class="site-header" aria-label="Primary navigation">
   <div class="header-container">
@@ -69,12 +72,12 @@
       <li><a href="about.html">Story</a></li>
       <li><a href="watch.html">Trailer</a></li>
       <li><a href="purchase.html">Purchase</a></li>
-      <li><a class="active" href="contact.html">Community</a></li>
+      <li><a class="active" aria-current="page" href="contact.html">Community</a></li>
     </ul>
   </nav>
 </header>
 
-    <main>
+    <main id="main-content">
       <section class="page-hero community-hero tilt-surface">
         <div>
           <p class="eyebrow">Fan Network</p>
@@ -115,16 +118,29 @@
 
     <footer id="footer">
       <div class="footer-brand">
-        <span class="" aria-hidden="true"><img src="img/arkham-logo.png" alt="Batman Arkham Knight Logo"></span>
-        
+        <span aria-hidden="true"><img src="img/arkham-logo.png" alt="Batman Arkham Knight Logo"></span>
       </div>
-      <div id="socialmedia" aria-label="Social links">
-        <a href="https://www.facebook.com/BatmanArkhamUK" target="_blank" rel="noreferrer"><img src="img/facebook.png" alt="Facebook"></a>
-        <a href="https://twitter.com/BatmanArkham" target="_blank" rel="noreferrer"><img src="img/twitter.png" alt="Twitter"></a>
-        <a href="https://www.youtube.com/user/BatmanArkhamCity" target="_blank" rel="noreferrer"><img src="img/youtube.png" alt="YouTube"></a>
-        <a href="https://instagram.com/batmanarkham" target="_blank" rel="noreferrer"><img src="img/instagram.png" alt="Instagram"></a>
+      <div class="footer-center">
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">Story</a></li>
+            <li><a href="watch.html">Trailer</a></li>
+            <li><a href="purchase.html">Purchase</a></li>
+            <li><a href="contact.html">Community</a></li>
+          </ul>
+        </nav>
+        <div id="socialmedia" aria-label="Social links">
+          <a href="https://www.facebook.com/BatmanArkhamUK" target="_blank" rel="noreferrer"><img src="img/facebook.png" alt="Facebook"></a>
+          <a href="https://twitter.com/BatmanArkham" target="_blank" rel="noreferrer"><img src="img/twitter.png" alt="Twitter"></a>
+          <a href="https://www.youtube.com/user/BatmanArkhamCity" target="_blank" rel="noreferrer"><img src="img/youtube.png" alt="YouTube"></a>
+          <a href="https://instagram.com/batmanarkham" target="_blank" rel="noreferrer"><img src="img/instagram.png" alt="Instagram"></a>
+        </div>
       </div>
-      <p class="copyright">&copy; 2026 HashirLimited. Fan-made redesign for Batman fans.</p>
+      <div class="footer-meta">
+        <p class="copyright">&copy; 2026 HashirLimited. Fan-made redesign for Batman fans.</p>
+        <p class="legal-note">Unofficial fan tribute. BATMAN: ARKHAM KNIGHT &copy; 2015 Warner Bros. Entertainment Inc. Developed by Rocksteady Studios. BATMAN and all related characters are trademarks of DC Comics.</p>
+      </div>
     </footer>
   </div>
 </body>

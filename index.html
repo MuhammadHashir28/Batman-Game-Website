@@ -7,6 +7,7 @@
   <meta name="keywords" content="Batman Arkham Knight, Rocksteady Studios, Gotham City, Batmobile, Scarecrow, Arkham Knight, action-adventure game, PS4, Xbox, PC">
   <meta name="author" content="HashirLimited">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#04070d">
   <link rel="canonical" href="https://example.com/">
   
   <!-- Open Graph / Facebook -->
@@ -26,13 +27,14 @@
   <title>Batman Arkham Knight | Game Blog</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/sample.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/image1.jpg">
+  <link rel="stylesheet" href="css/sample.css?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
   <link rel="manifest" href="img/site.webmanifest">
-  <script src="js/effects.js" defer></script>
+  <script src="js/effects.js?v=2" defer></script>
   
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -58,6 +60,7 @@
   </script>
 </head>
 <body class="home-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div id="container">
 <header class="site-header" aria-label="Primary navigation">
   <div class="header-container">
@@ -73,7 +76,7 @@
   </div>
   <nav id="navigation">
     <ul>
-      <li><a class="active" href="index.html">Home</a></li>
+      <li><a class="active" aria-current="page" href="index.html">Home</a></li>
       <li><a href="about.html">Story</a></li>
       <li><a href="watch.html">Trailer</a></li>
       <li><a href="purchase.html">Purchase</a></li>
@@ -82,13 +85,13 @@
   </nav>
 </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero home-hero tilt-surface">
         <div class="parallax-layer layer-smoke" aria-hidden="true"></div>
         <div class="parallax-layer layer-bats" aria-hidden="true"></div>
         <div class="hero-copy">
           <p class="eyebrow">Rocksteady Studios Presents</p>
-          <h1 class="cinematic-title"><span>Batman</span></h1>
+          <h1 class="cinematic-title"><span>Batman</span><span>Arkham Knight</span></h1>
           <p class="hero-text">
             Step into the explosive finale of the Arkham saga, where Scarecrow returns,
             the Batmobile owns the streets, and a new armored enemy pushes Batman to the edge.
@@ -108,6 +111,34 @@
           <strong>Open-world Gotham City</strong>
           <span>Platforms</span>
           <strong>PC, PlayStation, Xbox</strong>
+        </div>
+      </section>
+
+      <section class="section media-strip-section tilt-surface" aria-label="Media highlights">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Gotham Gallery</p>
+            <h2>Frames from the final night</h2>
+          </div>
+          <a class="text-link" href="watch.html">All media</a>
+        </div>
+        <div class="media-strip">
+          <a href="watch.html">
+            <img src="img/image1.jpg" alt="Batman watching over Gotham City" loading="lazy">
+            <span>Gotham Overlook</span>
+          </a>
+          <a href="watch.html">
+            <img src="img/image2.jpg" alt="Batman facing the Arkham Knight" loading="lazy">
+            <span>Arkham Knight</span>
+          </a>
+          <a href="watch.html">
+            <img src="img/image3.jpg" alt="Batmobile edition artwork" loading="lazy">
+            <span>Batmobile</span>
+          </a>
+          <a href="watch.html">
+            <img src="img/background.jpg" alt="Gotham skyline under storm clouds" loading="lazy">
+            <span>Skyline</span>
+          </a>
         </div>
       </section>
 
@@ -183,7 +214,7 @@
           <a class="text-link" href="watch.html">Open trailer page</a>
         </div>
         <div class="youtube-frame">
-			<div style="left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;"><iframe src="https://www.youtube.com/embed/RUhcQvlOm7k?rel=0" style="top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0;" allowfullscreen scrolling="no" allow="accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;" referrerpolicy="strict-origin"></iframe></div>
+			<div style="left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;"><iframe loading="lazy" title="Batman: Arkham Knight official gameplay trailer" src="https://www.youtube.com/embed/RUhcQvlOm7k?rel=0" style="top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0;" allowfullscreen allow="accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;" referrerpolicy="strict-origin"></iframe></div>
         </div>
       </section>
 
@@ -198,6 +229,29 @@
           <a class="text-link" href="purchase.html">Go to purchase page</a>
         </div>
         <img src="img/aboutimg.png" alt="Batman Arkham Knight key art" loading="lazy">
+      </section>
+
+      <section class="section news-cascade tilt-surface" aria-label="Latest intel">
+        <a class="news-panel" href="about.html">
+          <img src="img/image2.jpg" alt="Batman and the Arkham Knight face to face" loading="lazy">
+          <div>
+            <span>Main Story</span>
+            <h3>One night to end the war</h3>
+            <p>Scarecrow empties Gotham, the militia moves in, and the Arkham Knight knows every move Batman makes.</p>
+          </div>
+        </a>
+        <div class="news-stack">
+          <a class="news-card" href="watch.html">
+            <span>Media</span>
+            <h3>Trailers, screenshots, key art</h3>
+            <p>Every official look at the game in one place.</p>
+          </a>
+          <a class="news-card" href="purchase.html">
+            <span>Editions</span>
+            <h3>Pick your platform</h3>
+            <p>Steam, PlayStation, Xbox, and the official Warner Bros. page.</p>
+          </a>
+        </div>
       </section>
 
       <section class="section poster-feature tilt-surface">
@@ -215,16 +269,29 @@
 
     <footer id="footer">
       <div class="footer-brand">
-        <span class="" aria-hidden="true"><img src="img/arkham-logo.png" alt="Batman Arkham Knight Logo"></span>
-        
+        <span aria-hidden="true"><img src="img/arkham-logo.png" alt="Batman Arkham Knight Logo"></span>
       </div>
-      <div id="socialmedia" aria-label="Social links">
-        <a href="https://www.facebook.com/BatmanArkhamUK" target="_blank" rel="noreferrer"><img src="img/facebook.png" alt="Facebook"></a>
-        <a href="https://twitter.com/BatmanArkham" target="_blank" rel="noreferrer"><img src="img/twitter.png" alt="Twitter"></a>
-        <a href="https://www.youtube.com/user/BatmanArkhamCity" target="_blank" rel="noreferrer"><img src="img/youtube.png" alt="YouTube"></a>
-        <a href="https://instagram.com/batmanarkham" target="_blank" rel="noreferrer"><img src="img/instagram.png" alt="Instagram"></a>
+      <div class="footer-center">
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">Story</a></li>
+            <li><a href="watch.html">Trailer</a></li>
+            <li><a href="purchase.html">Purchase</a></li>
+            <li><a href="contact.html">Community</a></li>
+          </ul>
+        </nav>
+        <div id="socialmedia" aria-label="Social links">
+          <a href="https://www.facebook.com/BatmanArkhamUK" target="_blank" rel="noreferrer"><img src="img/facebook.png" alt="Facebook"></a>
+          <a href="https://twitter.com/BatmanArkham" target="_blank" rel="noreferrer"><img src="img/twitter.png" alt="Twitter"></a>
+          <a href="https://www.youtube.com/user/BatmanArkhamCity" target="_blank" rel="noreferrer"><img src="img/youtube.png" alt="YouTube"></a>
+          <a href="https://instagram.com/batmanarkham" target="_blank" rel="noreferrer"><img src="img/instagram.png" alt="Instagram"></a>
+        </div>
       </div>
-      <p class="copyright">&copy; 2026 HashirLimited. Fan-made redesign for Batman fans.</p>
+      <div class="footer-meta">
+        <p class="copyright">&copy; 2026 HashirLimited. Fan-made redesign for Batman fans.</p>
+        <p class="legal-note">Unofficial fan tribute. BATMAN: ARKHAM KNIGHT &copy; 2015 Warner Bros. Entertainment Inc. Developed by Rocksteady Studios. BATMAN and all related characters are trademarks of DC Comics.</p>
+      </div>
     </footer>
   </div>
 </body>

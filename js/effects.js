@@ -11,6 +11,39 @@
     root.style.setProperty('--scroll-01', String(Math.min(y / 1000, 1)));
   };
 
+  /* Reading progress bar + back-to-top control */
+  const progress = document.createElement('div');
+  progress.className = 'scroll-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  const progressBar = document.createElement('span');
+  progress.appendChild(progressBar);
+  document.body.appendChild(progress);
+
+  const toTop = document.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'back-to-top';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5l-7 7h4v7h6v-7h4z" fill="currentColor"/></svg>';
+  document.body.appendChild(toTop);
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: supportsMotion ? 'smooth' : 'auto' });
+  });
+
+  const updateScrollUI = () => {
+    const y = window.scrollY || 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = `${max > 0 ? Math.min((y / max) * 100, 100) : 0}%`;
+    toTop.classList.toggle('is-visible', y > 640);
+  };
+
+  setScrollVars();
+  updateScrollUI();
+  window.addEventListener('scroll', () => {
+    setScrollVars();
+    updateScrollUI();
+  }, { passive: true });
+  window.addEventListener('resize', updateScrollUI);
+
   const onMove = (event, surface) => {
     if (!supportsMotion || !surface) return;
     const r = surface.getBoundingClientRect();
@@ -19,9 +52,6 @@
     surface.style.setProperty('--tilt-x', `${(py * -8).toFixed(2)}deg`);
     surface.style.setProperty('--tilt-y', `${(px * 8).toFixed(2)}deg`);
   };
-
-  setScrollVars();
-  window.addEventListener('scroll', setScrollVars, { passive: true });
 
   const observer = supportsMotion && 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     for (const entry of entries) {
